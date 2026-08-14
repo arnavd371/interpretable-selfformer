@@ -1,0 +1,16 @@
+\begin{table}[t]
+\centering
+\caption{Ablation study: interpretability methods for spatial reconstruction}
+\label{tab:t3_ablation}
+\begin{tabular}{lcccc}
+\toprule
+    Experiment & Med Err & ± & Overlap@50 & ±.1 \\
+\midrule
+    baseline\_no\_interp & 0.167 & 0.011 & nan & nan \\
+    ours\_filter\_only & 0.174 & 0.013 & 0.291 & 0.016 \\
+    ours\_attention\_only & 0.170 & 0.007 & 0.100 & 0.000 \\
+    ours\_ig\_only & 0.170 & 0.007 & 0.312 & 0.047 \\
+    ours\_combined & \textbf{0.176} & \textbf{0.017} & 0.291 & 0.016 \\
+\bottomrule
+\end{{tabular}}
+\end{{table}}

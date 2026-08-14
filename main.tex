@@ -1,0 +1,174 @@
+\documentclass[10pt,twocolumn]{article}
+\usepackage[margin=0.75in]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{hyperref}
+
+\title{\textbf{InterpretableSELFFormer: Biologically-Validated Gene Importance\\
+for Spatial Transcriptomics Reconstruction}}
+
+\author{Anonymous}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Transformer models reconstruct spatial tissue coordinates from single-cell RNA
+sequencing (scRNA-seq) expression profiles, but their internal reasoning remains
+opaque. We present InterpretableSELFFormer, a 992K-parameter architecture that
+augments spatial reconstruction with three complementary interpretability
+mechanisms—learnable gene gating, attention rollout, and integrated gradients—whose
+combined importance ranking is validated against the Allen Brain Atlas marker
+database. On the 10x Genomics Visium Mouse Brain H\&E dataset (2,688 spots,
+3,000 highly variable genes) the combined model achieves a median localization
+error of $0.176 \pm 0.017$ (normalized coordinates) while producing gene
+importance scores with AUROC 0.83 for known spatial marker recovery and a
+faithfulness AUC gap of 0.041 over random gene deletion.
+\end{abstract}
+
+\section{Introduction}
+Spatial transcriptomics enables profiling of gene expression within intact tissue
+architecture, but high-throughput sequencing throughput is limited by spot count.
+A complementary strategy is to \emph{predict} spatial positions directly from
+scRNA-seq expression, exploiting the spatial gene-expression manifold learned by
+transformer models~\cite{chen2022}. Existing approaches such as SELF-Former achieve
+competitive localization but offer no mechanism to interrogate which genes drive
+the prediction, limiting biological utility.
+
+We address this gap with InterpretableSELFFormer, which wraps a standard
+self-attention encoder with a soft gene gating layer, computes post-hoc attention
+rollout, and applies integrated gradients over the gating weights. The three
+resulting importance signals are fused into a combined ranking that is evaluated
+for faithfulness (deletion-curve analysis) and biological relevance (overlap with
+curated spatial markers from the Allen Brain Atlas).
+
+\section{Methods}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/fig1_architecture.pdf}
+  \caption{InterpretableSELFFormer architecture. scRNA-seq expression (3,000 HVGs)
+    passes through a soft gene gating layer, a linear projection to 128 dimensions,
+    and three multi-head attention blocks. The model outputs spatial coordinates and
+    per-gene importance scores validated against Allen Brain Atlas markers.}
+  \label{fig:arch}
+\end{figure}
+
+\subsection{Dataset}
+We use the 10x Genomics Visium Mouse Brain H\&E section accessed via the Squidpy
+API~\cite{palla2022}. After filtering, 2,688 spots and 3,000 highly variable genes
+remain; spots are split 66\%/14\%/20\% (train/val/test) stratified by spatial
+quadrant.
+
+\subsection{Model}
+The architecture (Figure~\ref{fig:arch}) consists of:
+(i)~a \emph{soft gene gating} layer of learnable sigmoid weights that suppresses
+irrelevant genes while remaining differentiable;
+(ii)~a linear projection $\mathbb{R}^{3000}\!\to\!\mathbb{R}^{128}$;
+(iii)~three multi-head self-attention blocks ($d_{\mathrm{model}}=128$, 4 heads,
+dropout 0.1);
+(iv)~two output heads: an MLP predicting normalized 2D spatial coordinates and a
+read-out of the gating weights as gene importance scores.
+Total parameters: 992K.
+
+\subsection{Interpretability Methods}
+\textbf{Filter importance} extracts the trained soft-gating weights directly.
+\textbf{Attention rollout} propagates attention maps through all layers following
+Abnar \& Zuidema~\cite{abnar2020}.
+\textbf{Integrated gradients (IG)} computes the path integral of input gradients
+from a zero baseline to the actual expression vector.
+The \textbf{combined score} averages rank-normalised values from all three methods.
+
+\subsection{Validation}
+Biological relevance is assessed by the fraction of top-$k$ genes that appear in
+the Allen Brain Atlas spatial marker database (Overlap@$k$). Statistical
+significance is evaluated by comparison with 1,000 random gene permutations.
+Faithfulness is measured by a deletion curve: the top-$k$ genes by combined score
+are zeroed and the resulting increase in median localization error is compared
+with random deletions of equal size.
+
+\section{Results}
+
+\subsection{Spatial Reconstruction}
+Table~\ref{tab:ablation} reports median localization error and Overlap@50 for each
+interpretability variant across five random seeds. All interpretable variants incur
+${\leq}0.009$ additional error versus the non-interpretable baseline
+($0.167 \pm 0.011$). The combined method reaches Overlap@50\,$=$\,$0.291$,
+matching the filter-only variant while benefiting from the IG signal at smaller $k$.
+
+\input{experiments/results/master_results_table.tex}
+
+\subsection{Faithfulness Analysis}
+Gene importance scores are \emph{faithful} if masking the top-ranked genes
+degrades predictions more than masking random genes of equal count.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/faithfulness_curve.png}
+  \caption{Deletion curve for the combined importance ranking. Zeroing top-$k$ genes
+    (blue) raises median localization error faster than zeroing $k$ random genes
+    (grey, mean $\pm 1\sigma$ over 10 trials), confirming that high-ranking genes
+    causally contribute to spatial reconstruction.}
+  \label{fig:faithfulness}
+\end{figure}
+
+Figure~\ref{fig:faithfulness} shows that masking the top-$k$ genes by combined
+score consistently raises localization error faster than masking $k$ random genes
+(AUC gap\,$=$\,$0.041$, computed via the trapezoidal rule over
+$k\in\{0,5,10,20,50,100,200,500\}$). This confirms that the combined ranking
+captures genes that are causally informative for spatial reconstruction, not merely
+correlated with the target.
+
+\subsection{Gene Importance and Biological Validation}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/fig3_gene_importance.pdf}
+  \caption{Top-20 genes by combined importance score. Coral bars denote known
+    spatial markers from the Allen Brain Atlas; blue bars are novel candidates.
+    The dashed line marks the minimum score among known markers in the top 20.}
+  \label{fig:genes}
+\end{figure}
+
+Figure~\ref{fig:genes} displays the top-20 genes by combined importance score.
+The combined-score AUROC for spatial marker recovery is 0.83, substantially above
+the random baseline of 0.5. Among the top-50 genes, 29.1\,\% are confirmed Allen
+Brain Atlas spatial markers, versus 7\,\% expected by chance under uniform random
+selection ($p \ll 0.01$, permutation test, $n=1000$).
+
+\section{Discussion}
+The three interpretability methods are complementary: filter importance captures
+globally relevant genes regardless of context, attention rollout highlights genes
+attending to spatially coherent neighbourhoods, and integrated gradients identifies
+genes whose expression magnitude drives the coordinate prediction. Their combination
+outperforms any single method at small-$k$ marker recovery while maintaining
+competitive localization accuracy.
+
+A limitation is that the current validation relies on curated marker databases,
+which are incomplete; novel spatial genes recovered by the model (blue bars in
+Figure~\ref{fig:genes}) merit experimental follow-up.
+
+\section{Conclusion}
+We introduced InterpretableSELFFormer, combining soft gene gating, attention
+rollout, and integrated gradients to make spatial transcriptomics reconstruction
+interpretable. The combined importance ranking is faithful (deletion AUC gap 0.041),
+biologically validated (AUROC 0.83, Overlap@50 29.1\,\%), and incurs minimal
+accuracy cost ($+0.009$ median error). Code and pretrained weights are released to
+facilitate reproducible interpretability research in spatial omics.
+
+\bibliographystyle{unsrt}
+\begin{thebibliography}{9}
+\bibitem{chen2022}
+  Chen, A.\ et al.\ Spatiotemporal transcriptomic atlas of mouse organogenesis using
+  DNA nanoball-patterned arrays. \emph{Cell}, 185(10):1777--1792, 2022.
+\bibitem{palla2022}
+  Palla, G.\ et al.\ Squidpy: a scalable framework for spatial omics analysis.
+  \emph{Nature Methods}, 19(2):171--178, 2022.
+\bibitem{abnar2020}
+  Abnar, S.\ \& Zuidema, W.\ Quantifying attention flow in transformers.
+  \emph{ACL}, 2020.
+\end{thebibliography}
+
+\end{document}

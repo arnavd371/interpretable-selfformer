@@ -1,0 +1,8 @@
+{
+  "experiment": "ours_ig_only",
+  "seed": 456,
+  "test_median_err": 0.17471733689308167,
+  "test_p90_err": 0.3763728737831116,
+  "best_val_err": 0.14836791157722473,
+  "marker_overlap_50": 0.2727272727272727
+}

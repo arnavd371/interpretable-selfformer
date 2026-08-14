@@ -1,0 +1,7 @@
+name: mouse_brain
+h5ad_path: /Users/arnavdhiman/CIBCB2026/cibcb2026_topic3/data/mouse_brain.h5ad
+n_top_genes: 3000
+min_counts: 100
+min_cells: 3
+batch_size: 32
+num_workers: 0

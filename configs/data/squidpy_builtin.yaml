@@ -1,0 +1,7 @@
+name: squidpy_builtin
+cache_dir: /Users/arnavdhiman/.cache/squidpy
+n_top_genes: 3000
+min_counts: 100
+min_cells: 3
+batch_size: 32
+num_workers: 0

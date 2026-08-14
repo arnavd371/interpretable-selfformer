@@ -1,0 +1,45 @@
+{
+  "dataset": "slideseqv2",
+  "n_genes": 2000,
+  "seeds": [
+    42,
+    123,
+    456
+  ],
+  "seed_results": [
+    {
+      "experiment": "generalization_slideseq",
+      "seed": 42,
+      "test_median_err": 0.4092700779438019,
+      "best_val_err": 0.1677236706018448,
+      "marker_overlap_50_cerebellum": 0.0,
+      "n_genes": 2000,
+      "n_train": 14947,
+      "n_test": 5485
+    },
+    {
+      "experiment": "generalization_slideseq",
+      "seed": 123,
+      "test_median_err": 0.3720044791698456,
+      "best_val_err": 0.17569658160209656,
+      "marker_overlap_50_cerebellum": 0.0,
+      "n_genes": 2000,
+      "n_train": 14947,
+      "n_test": 5485
+    },
+    {
+      "experiment": "generalization_slideseq",
+      "seed": 456,
+      "test_median_err": 0.4097242057323456,
+      "best_val_err": 0.171256884932518,
+      "marker_overlap_50_cerebellum": 0.0,
+      "n_genes": 2000,
+      "n_train": 14947,
+      "n_test": 5485
+    }
+  ],
+  "test_median_err_mean": 0.396999587615331,
+  "test_median_err_std": 0.01767518302900548,
+  "cerebellum_overlap_50_mean": 0.0,
+  "cerebellum_overlap_50_std": 0.0
+}

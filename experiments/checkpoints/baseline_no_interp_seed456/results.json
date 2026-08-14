@@ -1,0 +1,8 @@
+{
+  "experiment": "baseline_no_interp",
+  "seed": 456,
+  "test_median_err": 0.18022218346595764,
+  "test_p90_err": 0.3896261155605316,
+  "best_val_err": 0.13795143365859985,
+  "marker_overlap_50": NaN
+}

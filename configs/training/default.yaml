@@ -1,0 +1,14 @@
+epochs: 100
+lr: 0.001
+weight_decay: 0.00001
+patience: 10
+seed: 42
+lambda_sparsity: 0.05
+device: mps
+batch_size: 32
+num_workers: 0
+checkpoint_dir: experiments/checkpoints
+results_dir: experiments/results
+figures_dir: figures
+wandb_project: interpretable-selfformer
+wandb_entity: arnavd371-research-independent

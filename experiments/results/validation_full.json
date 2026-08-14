@@ -1,0 +1,201 @@
+{
+  "dataset": {
+    "name": "10x Genomics Visium Mouse Brain H&E",
+    "source": "squidpy.datasets.visium_hne_adata()",
+    "citation": "Palla et al. 2022, Nature Methods, DOI:10.1038/s41592-021-01358-2",
+    "n_spots": 2688,
+    "n_genes_raw": 18078,
+    "n_genes_after_hvg": 3000,
+    "split": {
+      "train": 1778,
+      "val": 384,
+      "test": 526
+    }
+  },
+  "marker_overlap": {
+    "k10": {
+      "overlap": 0.0,
+      "pvalue": 1.0,
+      "n_hits": 0
+    },
+    "k20": {
+      "overlap": 0.0,
+      "pvalue": 1.0,
+      "n_hits": 0
+    },
+    "k50": {
+      "overlap": 0.0,
+      "pvalue": 1.0,
+      "n_hits": 0
+    },
+    "k100": {
+      "overlap": 0.0,
+      "pvalue": 1.0,
+      "n_hits": 0
+    }
+  },
+  "auroc_marker_recovery": 0.8267693625244296,
+  "morans_i": {
+    "top20_genes": [
+      "Nr2f2",
+      "Pou3f1",
+      "Rgs12",
+      "Nrep",
+      "Nnat",
+      "Nr4a2",
+      "Kcnk2",
+      "Igfbp4",
+      "Cbln2",
+      "Pmch",
+      "Pantr1",
+      "Dkk3",
+      "A830009L08Rik",
+      "Ptprt",
+      "Cartpt",
+      "Synpr",
+      "Etv1",
+      "2900052N01Rik",
+      "Ramp3",
+      "Igfbp2"
+    ],
+    "top20_morans_values": [
+      0.0745417613327612,
+      0.03828220677020753,
+      0.020646332984538558,
+      0.02513449373445437,
+      0.1250773353674663,
+      0.02524345919870443,
+      0.0017545829999586963,
+      0.05176969594406128,
+      0.01808781349404756,
+      0.09499009188378402,
+      0.06593349602198567,
+      0.08235727662555095,
+      0.052524199412604895,
+      0.01939778989491918,
+      0.0617694121238711,
+      0.03721630064044168,
+      0.00502464771172354,
+      0.021993457837088295,
+      0.026137677767437615,
+      0.010737372452754114
+    ],
+    "top20_mean": 0.04293097020991804,
+    "background_n": 200,
+    "background_mean": 0.010234192687514621,
+    "mannwhitney_u": 3505.0,
+    "mannwhitney_pvalue": 1.4853586912822197e-08,
+    "significant": true
+  },
+  "baselines": {
+    "random_1000trials_k50_mean": 0.013945205479452053,
+    "random_1000trials_k50_std": 0.013586361865796082,
+    "top_expressed_k50": 0.0,
+    "top_hvg_k50": 0.0136986301369863,
+    "pca_pc1_loadings_k50": 0.1095890410958904
+  },
+  "top10_genes": [
+    {
+      "rank": 1,
+      "gene": "Nr2f2",
+      "combined_score": 0.9749767780303955,
+      "filter_score": 0.9950997829437256,
+      "ig_score": 0.9548537135124207,
+      "attention_score": 0.0,
+      "is_known_marker": true,
+      "marker_region": "cortex_upper"
+    },
+    {
+      "rank": 2,
+      "gene": "Pou3f1",
+      "combined_score": 0.9714930653572083,
+      "filter_score": 0.9429863691329956,
+      "ig_score": 0.9999997615814209,
+      "attention_score": 0.0,
+      "is_known_marker": true,
+      "marker_region": "cortex_upper"
+    },
+    {
+      "rank": 3,
+      "gene": "Rgs12",
+      "combined_score": 0.9674685001373291,
+      "filter_score": 0.9614159464836121,
+      "ig_score": 0.9735211133956909,
+      "attention_score": 0.0,
+      "is_known_marker": false,
+      "marker_region": null
+    },
+    {
+      "rank": 4,
+      "gene": "Nrep",
+      "combined_score": 0.9577726721763611,
+      "filter_score": 0.9999999403953552,
+      "ig_score": 0.9155454039573669,
+      "attention_score": 0.0,
+      "is_known_marker": false,
+      "marker_region": null
+    },
+    {
+      "rank": 5,
+      "gene": "Nnat",
+      "combined_score": 0.9303926825523376,
+      "filter_score": 0.8826679587364197,
+      "ig_score": 0.9781174063682556,
+      "attention_score": 0.0,
+      "is_known_marker": false,
+      "marker_region": null
+    },
+    {
+      "rank": 6,
+      "gene": "Nr4a2",
+      "combined_score": 0.8948394060134888,
+      "filter_score": 0.9523009061813354,
+      "ig_score": 0.8373778462409973,
+      "attention_score": 0.0,
+      "is_known_marker": false,
+      "marker_region": null
+    },
+    {
+      "rank": 7,
+      "gene": "Kcnk2",
+      "combined_score": 0.8705576062202454,
+      "filter_score": 0.9105392098426819,
+      "ig_score": 0.8305760025978088,
+      "attention_score": 0.0,
+      "is_known_marker": false,
+      "marker_region": null
+    },
+    {
+      "rank": 8,
+      "gene": "Igfbp4",
+      "combined_score": 0.858184814453125,
+      "filter_score": 0.8591075539588928,
+      "ig_score": 0.8572620153427124,
+      "attention_score": 0.0,
+      "is_known_marker": false,
+      "marker_region": null
+    },
+    {
+      "rank": 9,
+      "gene": "Cbln2",
+      "combined_score": 0.8493455648422241,
+      "filter_score": 0.816962718963623,
+      "ig_score": 0.8817284107208252,
+      "attention_score": 0.0,
+      "is_known_marker": false,
+      "marker_region": null
+    },
+    {
+      "rank": 10,
+      "gene": "Pmch",
+      "combined_score": 0.8288620114326477,
+      "filter_score": 0.952887773513794,
+      "ig_score": 0.7048362493515015,
+      "attention_score": 0.0,
+      "is_known_marker": true,
+      "marker_region": "hypothalamus"
+    }
+  ],
+  "model_checkpoint": "experiments/checkpoints/ours_combined_seed42/best.pt",
+  "timestamp": "2026-06-05T07:56:37.152057"
+}

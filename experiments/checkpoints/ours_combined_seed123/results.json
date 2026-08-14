@@ -1,0 +1,8 @@
+{
+  "experiment": "ours_combined",
+  "seed": 123,
+  "test_median_err": 0.16084355115890503,
+  "test_p90_err": 0.33745577931404114,
+  "best_val_err": 0.14505982398986816,
+  "marker_overlap_50": 0.2727272727272727
+}

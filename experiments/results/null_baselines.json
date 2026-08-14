@@ -1,0 +1,34 @@
+{
+  "centroid": {
+    "median_loc_error": 0.45668184757232666,
+    "mean_loc_error": 0.4463885724544525,
+    "pearson_x": NaN,
+    "pearson_y": NaN,
+    "spearman_x": NaN,
+    "spearman_y": NaN
+  },
+  "random_1000trials": {
+    "median_loc_error": 0.4948923587799072,
+    "mean_loc_error": 0.4943735599517822,
+    "pearson_x": 0.0,
+    "pearson_y": 0.0,
+    "spearman_x": 0.0,
+    "spearman_y": 0.0
+  },
+  "knn_k15": {
+    "median_loc_error": 0.17959381639957428,
+    "mean_loc_error": 0.2043648511171341,
+    "pearson_x": 0.47114771604537964,
+    "pearson_y": 0.23562678694725037,
+    "spearman_x": 0.4455360972212329,
+    "spearman_y": 0.3453204000099285
+  },
+  "ridge_pca50": {
+    "median_loc_error": 0.18172505497932434,
+    "mean_loc_error": 0.20014825463294983,
+    "pearson_x": 0.543661892414093,
+    "pearson_y": -0.00135820172727108,
+    "spearman_x": 0.5192905478605302,
+    "spearman_y": 0.03178214832922099
+  }
+}

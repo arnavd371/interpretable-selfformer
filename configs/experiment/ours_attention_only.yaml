@@ -1,0 +1,5 @@
+# @package _global_
+experiment_name: ours_attention_only
+model:
+  interpretable: true
+interpretability_method: attention_only

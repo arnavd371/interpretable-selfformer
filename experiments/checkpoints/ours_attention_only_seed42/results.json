@@ -1,0 +1,8 @@
+{
+  "experiment": "ours_attention_only",
+  "seed": 42,
+  "test_median_err": 0.17404723167419434,
+  "test_p90_err": 0.38137829303741455,
+  "best_val_err": 0.14166395366191864,
+  "marker_overlap_50": 0.1
+}

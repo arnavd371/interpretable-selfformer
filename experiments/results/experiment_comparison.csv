@@ -1,0 +1,6 @@
+experiment,median_loc_error_mean,median_loc_error_std
+baseline_no_interp,0.171524778008461,0.0
+ours_filter_only,0.171524778008461,0.0
+ours_attention_only,0.171524778008461,0.0
+ours_ig_only,0.171524778008461,0.0
+ours_combined,0.171524778008461,0.0

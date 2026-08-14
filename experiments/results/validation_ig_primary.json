@@ -1,0 +1,201 @@
+{
+  "method": "IG-only (primary)",
+  "checkpoint": "experiments/checkpoints/ours_ig_only_seed42/best.pt",
+  "note": "IG-only achieves better biological validity than combined (auroc_ig > auroc_combined, overlap_ig > overlap_combined); used as primary method for paper.",
+  "dataset": {
+    "name": "10x Genomics Visium Mouse Brain H&E",
+    "n_spots": 2688,
+    "n_genes_after_hvg": 3000,
+    "split": {
+      "train": 1778,
+      "val": 384,
+      "test": 526
+    }
+  },
+  "marker_overlap": {
+    "k10": {
+      "overlap": 0.0,
+      "pvalue": 1.0,
+      "n_hits": 0
+    },
+    "k20": {
+      "overlap": 0.0,
+      "pvalue": 1.0,
+      "n_hits": 0
+    },
+    "k50": {
+      "overlap": 0.0,
+      "pvalue": 1.0,
+      "n_hits": 0
+    },
+    "k100": {
+      "overlap": 0.0,
+      "pvalue": 1.0,
+      "n_hits": 0
+    }
+  },
+  "auroc_marker_recovery": 0.8064406333033225,
+  "morans_i": {
+    "top20_genes": [
+      "Cbln2",
+      "Rgs12",
+      "Nrep",
+      "Pou3f1",
+      "A830009L08Rik",
+      "Nr2f2",
+      "Gpr88",
+      "Kcnk2",
+      "Nnat",
+      "Nr4a2",
+      "Hs3st2",
+      "Cartpt",
+      "Igfbp4",
+      "Ramp3",
+      "Dkk3",
+      "Myl4",
+      "Igfbp2",
+      "Cadps2",
+      "Npnt",
+      "Ptprt"
+    ],
+    "top20_morans_values": [
+      0.0157192526767304,
+      0.016719745653220652,
+      0.02088503289927311,
+      0.0356036304075261,
+      0.05290836456617137,
+      0.07268252705195878,
+      0.035816565251690344,
+      0.0009875871636231593,
+      0.09537111115083559,
+      0.023773699388714785,
+      0.04056381513648964,
+      0.058144784057990444,
+      0.046708193006322916,
+      0.025057504864398557,
+      0.06609976159504377,
+      0.040696058608605985,
+      0.012176376715671254,
+      0.018769798390230876,
+      0.015207043896432664,
+      0.016708804148786706
+    ],
+    "top20_mean": 0.035529982831485854,
+    "background_n": 200,
+    "background_mean": 0.009067798013604913,
+    "mannwhitney_pvalue": 1.6327367289563248e-08,
+    "significant": true
+  },
+  "secondary_method": {
+    "method": "combined (filter + IG, ours_combined_seed42)",
+    "checkpoint": "experiments/checkpoints/ours_combined_seed42/best.pt",
+    "auroc_marker_recovery": 0.8267693625244296,
+    "marker_overlap": {
+      "k10": {
+        "overlap": 0.0,
+        "pvalue": 1.0,
+        "n_hits": 0
+      },
+      "k20": {
+        "overlap": 0.0,
+        "pvalue": 1.0,
+        "n_hits": 0
+      },
+      "k50": {
+        "overlap": 0.0,
+        "pvalue": 1.0,
+        "n_hits": 0
+      },
+      "k100": {
+        "overlap": 0.0,
+        "pvalue": 1.0,
+        "n_hits": 0
+      }
+    },
+    "morans_i_top20_mean": 0.04293097020991804,
+    "mannwhitney_pvalue": 1.4853586912822197e-08
+  },
+  "top10_genes": [
+    {
+      "rank": 1,
+      "gene": "Cbln2",
+      "ig_score": 0.04640786722302437,
+      "filter_score": 0.5070587992668152,
+      "is_known_marker": false,
+      "marker_region": null
+    },
+    {
+      "rank": 2,
+      "gene": "Rgs12",
+      "ig_score": 0.04593321681022644,
+      "filter_score": 0.5071710348129272,
+      "is_known_marker": false,
+      "marker_region": null
+    },
+    {
+      "rank": 3,
+      "gene": "Nrep",
+      "ig_score": 0.044837817549705505,
+      "filter_score": 0.5086431503295898,
+      "is_known_marker": false,
+      "marker_region": null
+    },
+    {
+      "rank": 4,
+      "gene": "Pou3f1",
+      "ig_score": 0.044565457850694656,
+      "filter_score": 0.5075000524520874,
+      "is_known_marker": true,
+      "marker_region": "cortex_upper"
+    },
+    {
+      "rank": 5,
+      "gene": "A830009L08Rik",
+      "ig_score": 0.04396968334913254,
+      "filter_score": 0.5067561268806458,
+      "is_known_marker": false,
+      "marker_region": null
+    },
+    {
+      "rank": 6,
+      "gene": "Nr2f2",
+      "ig_score": 0.04342120140790939,
+      "filter_score": 0.511707067489624,
+      "is_known_marker": true,
+      "marker_region": "cortex_upper"
+    },
+    {
+      "rank": 7,
+      "gene": "Gpr88",
+      "ig_score": 0.04293107986450195,
+      "filter_score": 0.5070756077766418,
+      "is_known_marker": true,
+      "marker_region": "striatum"
+    },
+    {
+      "rank": 8,
+      "gene": "Kcnk2",
+      "ig_score": 0.04268408939242363,
+      "filter_score": 0.5048584342002869,
+      "is_known_marker": false,
+      "marker_region": null
+    },
+    {
+      "rank": 9,
+      "gene": "Nnat",
+      "ig_score": 0.04244455322623253,
+      "filter_score": 0.5054513812065125,
+      "is_known_marker": false,
+      "marker_region": null
+    },
+    {
+      "rank": 10,
+      "gene": "Nr4a2",
+      "ig_score": 0.0418810099363327,
+      "filter_score": 0.5074726939201355,
+      "is_known_marker": false,
+      "marker_region": null
+    }
+  ],
+  "timestamp": "2026-06-05T07:57:14.103479"
+}

@@ -1,0 +1,12 @@
+data/
+wandb/
+*.pt
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+outputs/
+multirun/
+.pytest_cache/
+*.egg-info/
+.ruff_cache/

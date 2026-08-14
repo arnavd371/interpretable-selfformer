@@ -1,0 +1,30 @@
+{
+  "top_10_genes": [
+    "Pou3f1",
+    "A830009L08Rik",
+    "Pmch",
+    "Nr2f2",
+    "Rgs12",
+    "Dkk3",
+    "Cabp7",
+    "Nr4a2",
+    "Hcrt",
+    "Tshz2"
+  ],
+  "overlap_at_50": {
+    "cortex": 0.0,
+    "hippocampus": 0.125,
+    "striatum": 0.2857142857142857,
+    "thalamus": 0.0,
+    "cerebellum": 0.0,
+    "white_matter": 0.0,
+    "all": 0.05
+  },
+  "morans_i": {
+    "Pou3f1": 0.03828220677020753,
+    "A830009L08Rik": 0.052524199412604895,
+    "Pmch": 0.09499009188378402,
+    "Nr2f2": 0.0745417613327612,
+    "Rgs12": 0.020646332984538558
+  }
+}

@@ -1,0 +1,4 @@
+# @package _global_
+experiment_name: baseline_no_interp
+model:
+  interpretable: false

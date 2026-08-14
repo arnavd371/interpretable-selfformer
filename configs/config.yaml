@@ -1,0 +1,12 @@
+defaults:
+  - data: squidpy_builtin
+  - model: self_former_base
+  - training: default
+  - _self_
+
+hydra:
+  run:
+    dir: outputs/${now:%Y-%m-%d}/${now:%H-%M-%S}
+  sweep:
+    dir: multirun/${now:%Y-%m-%d}/${now:%H-%M-%S}
+    subdir: ${hydra.job.num}

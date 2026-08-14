@@ -1,0 +1,51 @@
+{
+  "dataset": "squidpy slideseqv2 mouse cerebellum",
+  "n_spots": 22650,
+  "n_genes": 2000,
+  "split": {
+    "train": 14947,
+    "val": 2218,
+    "test": 5485
+  },
+  "reconstruction": {
+    "baseline_median_err": 0.4930584728717804,
+    "combined_median_err": 0.396999587615331,
+    "median_err_mean": 0.396999587615331,
+    "median_err_std": 0.01767518302900548
+  },
+  "biological_validation": {
+    "auroc": 0.6422845691382766,
+    "k10": {
+      "overlap": 0.0,
+      "pvalue": 1.0,
+      "n_hits": 0
+    },
+    "k20": {
+      "overlap": 0.0,
+      "pvalue": 1.0,
+      "n_hits": 0
+    },
+    "k50": {
+      "overlap": 0.0,
+      "pvalue": 1.0,
+      "n_hits": 0
+    }
+  },
+  "morans_i": {
+    "top20_mean": 0.012749548432524418,
+    "background_mean": -0.00012043549209398308,
+    "mannwhitney_pvalue": 7.502497948525559e-13
+  },
+  "top10_genes": [
+    "Lamp5",
+    "Hpca",
+    "Igfbp4",
+    "Mef2c",
+    "3110035E14Rik",
+    "Crym",
+    "Wipf3",
+    "Bok",
+    "Ttr",
+    "Tnnt1"
+  ]
+}
